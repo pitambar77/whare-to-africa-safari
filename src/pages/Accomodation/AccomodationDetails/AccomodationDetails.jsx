@@ -97,9 +97,8 @@ const navigate = useNavigate();
       {/* <PricingAvailabilitySection /> */}
       <GallerySection
         title="Gallery"
-        subtitle="Picture yourself here"
-        description="Take a journey through The Mount Nelson Hotel to get a flavour of
-            its unique style and character, designed to enchant every guest."
+        subtitle={accommodation.galleyheading}
+        description={accommodation.galleryDescription}
         images={accommodation.gallery}
       />
       {/* <AccordionSection /> */}

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { Link } from "react-router-dom";
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
-
 
 export default function MapSection() {
   const [activeLocation, setActiveLocation] = useState(null);
@@ -18,7 +18,7 @@ export default function MapSection() {
       title: "Botswana",
       tours: 5,
 
-      des: "All Botswana packages",
+      des: "Legend says that Ngorongoro Crater in Tanzania was the Garden of Eden, and it's still lush with forest, pasture, lakes, and animal life, not far from Oldupai, where some of the oldest human fossils have been found. The largest beasts on the planet still roam Africa, tribes still follow ancient ways and traditions, and you can't help but feel the pulse of a primal connection, and hear echoes of a distant past in the magnificent, unique, breathtaking landscapes.",
       link: "/botswana",
 
       regions: [
@@ -51,8 +51,8 @@ export default function MapSection() {
       title: "Kenya",
       tours: 8,
 
-      des: "All Kenya packages",
-
+      des: "Legend says that Ngorongoro Crater in Tanzania was the Garden of Eden, and it's still lush with forest, pasture, lakes, and animal life, not far from Oldupai, where some of the oldest human fossils have been found. The largest beasts on the planet still roam Africa, tribes still follow ancient ways and traditions, and you can't help but feel the pulse of a primal connection, and hear echoes of a distant past in the magnificent, unique, breathtaking landscapes.",
+      link: "/kenya",
       regions: [
         {
           name: "Maasai Mara",
@@ -73,6 +73,7 @@ export default function MapSection() {
       id: 3,
       title: "South Africa",
       tours: 10,
+      link: "/south-africa",
       image:
         "https://assets.cntraveller.in/photos/613649a8b608619ba75f7154/16:9/w_1024%2Cc_limit/Botswana_elephants_GettyImages-534898061.jpg",
       des: "All South Africa packages",
@@ -435,13 +436,12 @@ export default function MapSection() {
           {/* LEFT PANEL */}
 
           {activeLocation && (
-            <div className="absolute top-10 left-10 w-[350px] bg-white p-6 shadow-xl rounded-md z-10 transition-all duration-300">
+            <div className="absolute top-10 left-20 w-[420px] bg-white p-6 shadow-xl rounded-md z-10 transition-all duration-300">
               {/* CLOSE BUTTON */}
               <button
                 onClick={() => {
                   setActiveLocation(null);
 
-                  // reset map view
                   map.current.fitBounds(
                     [
                       [-20, -35],
@@ -450,40 +450,76 @@ export default function MapSection() {
                     { padding: 80 },
                   );
 
-                  // show countries again
                   markersRef.current.forEach((m) => m.remove());
                   markersRef.current = [];
+
                   setTimeout(() => {
                     map.current.fire("load");
                   }, 100);
                 }}
-                className="absolute top-3 right-3 text-xl"
+                className="absolute top-3 right-3 text-lg text-gray-500 hover:text-black"
               >
                 ✕
               </button>
 
-              <p className="text-green-600 text-sm tracking-widest uppercase">
+              {/* HEADER */}
+              <p className="text-green-600 text-xs tracking-[3px] uppercase">
                 {activeLocation.title}
               </p>
 
-              <h2 className="text-2xl font-serif mt-2">
+              <h2 className="text-xl font-serif mt-2 leading-snug">
                 Explore {activeLocation.title}
               </h2>
 
-              <p className="text-gray-500 mt-4 text-sm">{activeLocation.des}</p>
+              <p className="text-gray-500 mt-3 text-sm leading-relaxed">
+                {activeLocation.des}
+              </p>
 
-              <div className="mt-6 space-y-2">
-                {activeLocation.regions?.map((r, i) => (
-                  <div key={i} className="flex justify-between">
-                    <span>{r.name}</span>
-                    <span>{r.tours} Tours</span>
-                  </div>
-                ))}
+              {/* SECTION */}
+              <div className="mt-6">
+                <h3 className="text-green-600 tracking-[4px] text-xs font-medium mb-4 uppercase">
+                  Safaris & Journeys
+                </h3>
+
+                {/* GRID (FIXED → 1 COLUMN for small card) */}
+                <div className="grid grid-cols-2 gap-4">
+                  {activeLocation.regions?.map((r, i) => (
+                    <div
+                      key={i}
+                      className="border border-gray-200 p-4 flex items-center gap-4 hover:shadow-sm transition"
+                    >
+                      {/* ICON */}
+                      <div className="w-10 h-10 flex items-center justify-center border rounded-full text-gray-400 text-sm">
+                        🌍
+                      </div>
+
+                      {/* CONTENT */}
+                      <div>
+                        <h3 className="text-2xl font-light text-gray-700 leading-none">
+                          {r.tours}
+                        </h3>
+                        <p className="text-gray-400 tracking-widest text-[11px] uppercase mt-1">
+                          Packages
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* BUTTON */}
+                <div className="mt-6 pt-4 border-t border-gray-100">
+                  <Link
+                    to={activeLocation.link}
+                    className="text-green-600 text-sm font-semibold flex items-center justify-between group"
+                  >
+                    <span>See All {activeLocation.title} Tours</span>
+
+                    <span className="transform transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </Link>
+                </div>
               </div>
-
-              <button className="mt-4 text-green-600 font-semibold">
-                See All {activeLocation.title} Tours →
-              </button>
             </div>
           )}
         </div>
