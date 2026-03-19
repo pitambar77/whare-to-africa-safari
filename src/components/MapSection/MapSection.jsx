@@ -79,7 +79,7 @@ export default function MapSection() {
 
       regions: [
         {
-          name: "Kruger National Park",
+          name: "Kruger National",
           tours: 6,
           image:
             "https://assets.cntraveller.in/photos/613649a8b608619ba75f7154/16:9/w_1024%2Cc_limit/Botswana_elephants_GettyImages-534898061.jpg",
