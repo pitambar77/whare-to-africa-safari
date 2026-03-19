@@ -483,17 +483,15 @@ export default function MapSection() {
 
                 {/* GRID (FIXED → 1 COLUMN for small card) */}
                 <div className="grid grid-cols-2 gap-4">
-                  {activeLocation.regions?.map((r, i) => (
+                  {/* {activeLocation.regions?.map((r, i) => (
                     <div
                       key={i}
                       className="border border-gray-200 p-4 flex items-center gap-4 hover:shadow-sm transition"
                     >
-                      {/* ICON */}
                       <div className="w-10 h-10 flex items-center justify-center border rounded-full text-gray-400 text-sm">
                         🌍
                       </div>
 
-                      {/* CONTENT */}
                       <div>
                         <h3 className="text-2xl font-light text-gray-700 leading-none">
                           {r.tours}
@@ -503,7 +501,16 @@ export default function MapSection() {
                         </p>
                       </div>
                     </div>
-                  ))}
+                  ))} */}
+
+                  <div className="border border-gray-200 p-4 flex items-center gap-4 hover:shadow-sm transition">
+                    <h3 className="text-2xl font-light text-gray-700 leading-none">
+                      {activeLocation.tours}
+                    </h3>
+                    <p className="text-gray-400 tracking-widest text-[11px] uppercase mt-1">
+                      Packages
+                    </p>
+                  </div>
                 </div>
 
                 {/* BUTTON */}
