@@ -28,10 +28,10 @@ const WhyTravel = () => {
 
   return (
     <>
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-10 sm:py-12 md:py-16 lg:py-20 bg-white flex flex-col items-center">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16 lg:py-20 bg-white flex flex-col items-center">
         {/* Heading Section */}
         <div className="text-center">
-          <p className="text-[#a89f82] uppercase font-quicksand text-xs sm:text-sm tracking-wide">
+          <p className="text-[#a89f82] uppercase font-quicksand text-xs sm:text-base tracking-wide">
             Trusted African Travel Experiences
           </p>
 

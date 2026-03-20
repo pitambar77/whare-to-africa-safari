@@ -18,7 +18,7 @@ const DestinationGrid = ({
   const navigate = useNavigate();
 
   return (
-    <div className="bg-[#faf5e9] mx-auto justify-center px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 py-16">
+    <div className="bg-[#faf5e9] max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16 lg:pb-20">
       {title && (
         <h2 className="text-center text-2xl md:text-3xl font-quicksand font-semibold text-[#252525] mb-10 tracking-[2px]">
           {title}

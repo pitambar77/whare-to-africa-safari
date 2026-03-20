@@ -8,7 +8,7 @@ const Founder = () => {
           {/* LEFT CONTENT */}
           <div>
             {/* Subtitle */}
-            <p className="font-quicksand text-[#a89f82] uppercase text-xs sm:text-sm tracking-wide">
+            <p className="font-quicksand text-[#a89f82] uppercase text-xs sm:text-base tracking-wide">
               John McMillan, CEO at Where to Africa:
             </p>
 

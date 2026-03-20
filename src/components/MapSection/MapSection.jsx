@@ -11,6 +11,20 @@ export default function MapSection() {
   const map = useRef(null);
   const popupRef = useRef(null);
   const markersRef = useRef([]);
+  const coordsCache = useRef({});
+
+  const getBoundsFromRegions = async (regions) => {
+    const bounds = new mapboxgl.LngLatBounds();
+
+    for (const region of regions) {
+      const coords = await getCoordinates(region.name);
+      if (coords) {
+        bounds.extend(coords);
+      }
+    }
+
+    return bounds;
+  };
 
   const locations = [
     {
@@ -66,6 +80,18 @@ export default function MapSection() {
           image:
             "https://assets.cntraveller.in/photos/613649a8b608619ba75f7154/16:9/w_1024%2Cc_limit/Botswana_elephants_GettyImages-534898061.jpg",
         },
+        {
+          name: "Nairobi",
+          tours: 3,
+          image:
+            "https://assets.cntraveller.in/photos/613649a8b608619ba75f7154/16:9/w_1024%2Cc_limit/Botswana_elephants_GettyImages-534898061.jpg",
+        },
+        {
+          name: "Zambia",
+          tours: 3,
+          image:
+            "https://assets.cntraveller.in/photos/613649a8b608619ba75f7154/16:9/w_1024%2Cc_limit/Botswana_elephants_GettyImages-534898061.jpg",
+        },
       ],
     },
 
@@ -95,13 +121,36 @@ export default function MapSection() {
     },
   ];
 
+  // const getCoordinates = async (place) => {
+  //   try {
+  //     const res = await fetch(
+  //       `https://api.mapbox.com/geocoding/v5/mapbox.places/${place}.json?access_token=${mapboxgl.accessToken}`,
+  //     );
+  //     const data = await res.json();
+  //     return data.features?.[0]?.center;
+  //   } catch (err) {
+  //     console.error(err);
+  //     return null;
+  //   }
+  // };
+
   const getCoordinates = async (place) => {
+    if (coordsCache.current[place]) {
+      return coordsCache.current[place];
+    }
+
     try {
       const res = await fetch(
         `https://api.mapbox.com/geocoding/v5/mapbox.places/${place}.json?access_token=${mapboxgl.accessToken}`,
       );
       const data = await res.json();
-      return data.features?.[0]?.center;
+      const coords = data.features?.[0]?.center;
+
+      if (coords) {
+        coordsCache.current[place] = coords; // ✅ store
+      }
+
+      return coords;
     } catch (err) {
       console.error(err);
       return null;
@@ -189,11 +238,14 @@ export default function MapSection() {
     const createPopupHTML = (region) => {
       return `
   <div style="
-    width:300px;
+    width:90vw;
+max-width:300px;
     font-family:serif;
     background:white;
     box-shadow:0 20px 50px rgba(0,0,0,0.3);
     position:relative;
+    
+    
   ">
 
     <!-- ❌ CLOSE BUTTON -->
@@ -216,7 +268,7 @@ export default function MapSection() {
       ✕
     </div>
 
-    <div style="position:relative;height:200px;overflow:hidden;">
+    <div style="position:relative;height:180px;overflow:hidden;">
       <img src="${region.image}" 
         style="width:100%;height:100%;object-fit:cover;" 
       />
@@ -251,7 +303,7 @@ export default function MapSection() {
     </div>
 
     <div style="
-      padding:18px;
+      padding:5px;
       text-align:center;
       color:#7BAE37;
       font-weight:600;
@@ -289,10 +341,19 @@ export default function MapSection() {
 
           if (popupRef.current) popupRef.current.remove();
 
+          // popupRef.current = new mapboxgl.Popup({
+          //   offset: [0, -40],
+          //   closeButton: false, // ❌ disable default
+          //   closeOnClick: false,
+          // })
+          const isMobile = window.innerWidth < 640;
+
           popupRef.current = new mapboxgl.Popup({
-            offset: [0, -40],
-            closeButton: false, // ❌ disable default
+            offset: isMobile ? [0, -20] : [0, -40],
+            anchor: isMobile ? "bottom" : "top",
+            closeButton: false,
             closeOnClick: false,
+            maxWidth: isMobile ? "90vw" : "300px", // 🔥 add this
           })
             .setLngLat(coords)
             .setHTML(createPopupHTML(region))
@@ -336,14 +397,31 @@ export default function MapSection() {
 
         const el = createCountryMarker(loc.title, loc.tours);
 
-        el.addEventListener("click", () => {
+        // el.addEventListener("click", () => {
+        //   setActiveLocation(loc);
+
+        //   map.current.flyTo({
+        //     center: coords,
+        //     zoom: 5,
+        //     duration: 800,
+        //   });
+
+        //   renderRegions(loc);
+        // });
+
+        el.addEventListener("click", async () => {
           setActiveLocation(loc);
 
-          map.current.flyTo({
-            center: coords,
-            zoom: 5,
-            duration: 800,
-          });
+          // ✅ NEW LOGIC
+          const bounds = await getBoundsFromRegions(loc.regions);
+
+          if (!bounds.isEmpty()) {
+            map.current.fitBounds(bounds, {
+              padding: window.innerWidth < 768 ? 40 : 80,
+              maxZoom: 6,
+              duration: 800,
+            });
+          }
 
           renderRegions(loc);
         });
@@ -360,6 +438,8 @@ export default function MapSection() {
       }
     };
 
+    const isMobileScreen = window.innerWidth < 768;
+
     // 🗺 INIT MAP
     const initMap = () => {
       map.current = new mapboxgl.Map({
@@ -370,12 +450,23 @@ export default function MapSection() {
       // ❌ disable scroll zoom by default
       map.current.scrollZoom.disable();
 
+      // map.current.fitBounds(
+      //   [
+      //     [-20, -35],
+      //     [55, 20],
+      //   ],
+      //   { padding: 80 },
+      // );
+
       map.current.fitBounds(
         [
           [-20, -35],
           [55, 20],
         ],
-        { padding: 80 },
+        {
+          padding: isMobileScreen ? 40 : 80,
+          maxZoom: isMobileScreen ? 4.5 : 3.5,
+        },
       );
 
       map.current.on("load", () => {
@@ -416,12 +507,12 @@ export default function MapSection() {
 
   return (
     <>
-      <div className=" py-16">
-        <div className=" text-center px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 flex flex-col items-center bg-white mb-8">
-          <p className=" text-[#a89f82] uppercase font-quicksand">
+      <div className=" py-8 sm:py-10 md:py-16 2xl:py-20">
+        <div className=" text-center px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 flex flex-col items-center bg-white mb-4 md:mb-8">
+          <p className=" text-[#a89f82] uppercase text-xs sm:text-base font-quicksand">
             Land Tours & Cruises
           </p>
-          <h5 className="text-6xl mb-8 mt-4 text-[#636363] capitalize font-normal font-cormorant">
+          <h5 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-4 md:mb-8 mt-3 text-[#636363] font-cormorant">
             Explore The Possibilities
           </h5>
         </div>
@@ -430,13 +521,13 @@ export default function MapSection() {
           {/* MAP */}
           <div
             ref={mapContainer}
-            className="absolute top-0 left-0 w-full h-[80vh]"
+            className="absolute top-0 left-0 w-full md:h-[80vh] h-[80vh]"
           />
 
           {/* LEFT PANEL */}
 
           {activeLocation && (
-            <div className="absolute top-10 left-20 w-[420px] bg-white p-6 shadow-xl rounded-md z-10 transition-all duration-300">
+            <div className=" hidden sm:block absolute top-10 left-20 w-[420px] bg-white p-6 shadow-xl rounded-md z-10 transition-all duration-300">
               {/* CLOSE BUTTON */}
               <button
                 onClick={() => {
@@ -483,27 +574,7 @@ export default function MapSection() {
 
                 {/* GRID (FIXED → 1 COLUMN for small card) */}
                 <div className="grid grid-cols-2 gap-4">
-                  {/* {activeLocation.regions?.map((r, i) => (
-                    <div
-                      key={i}
-                      className="border border-gray-200 p-4 flex items-center gap-4 hover:shadow-sm transition"
-                    >
-                      <div className="w-10 h-10 flex items-center justify-center border rounded-full text-gray-400 text-sm">
-                        🌍
-                      </div>
-
-                      <div>
-                        <h3 className="text-2xl font-light text-gray-700 leading-none">
-                          {r.tours}
-                        </h3>
-                        <p className="text-gray-400 tracking-widest text-[11px] uppercase mt-1">
-                          Packages
-                        </p>
-                      </div>
-                    </div>
-                  ))} */}
-
-                  <div className="border border-gray-200 p-4 flex items-center gap-4 hover:shadow-sm transition">
+                  <div>
                     <h3 className="text-2xl font-light text-gray-700 leading-none">
                       {activeLocation.tours}
                     </h3>

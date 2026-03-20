@@ -46,30 +46,30 @@ const Testimonial = () => {
   const nextRef = useRef(null);
 
   return (
-    <section className="testimonial-sec py-16 bg-white">
-      <div className="px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+    <section className="testimonial-sec max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16 lg:py-20 bg-white">
+      <div className="">
         {/* Heading */}
         <div className=" text-center">
-          <p className=" text-[#a89f82] font-quicksand  uppercase">
+          <p className=" text-[#a89f82] text-xs sm:text-base font-quicksand  uppercase">
             Reviews
           </p>
-          <h3 className="text-4xl md:text-6xl mb-10 mt-4 text-[#636363] font-normal font-cormorant">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-4 md:mb-10 mt-4 text-[#636363] font-normal font-cormorant">
             Real Stories From Happy Travelers
           </h3>
         </div>
 
         {/* Navigation Buttons */}
-        <div className="flex justify-center space-x-4 my-6">
+        <div className="flex justify-center  space-x-4 my-2 md:my-6">
           <button
             ref={prevRef}
-            className="w-10 h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
+            className=" w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
             aria-label="Previous"
           >
             <IoArrowBack size={20} />
           </button>
           <button
             ref={nextRef}
-            className="w-10 h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
+            className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
             aria-label="Next"
           >
             <IoArrowForward size={20} />
@@ -94,7 +94,7 @@ const Testimonial = () => {
             640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
           }}
-          className="mt-8"
+          className=" mt-2 md:mt-8"
         >
           {testimonials.map((review) => (
             <SwiperSlide key={review.id}>

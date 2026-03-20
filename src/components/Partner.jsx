@@ -18,17 +18,17 @@ const Partner = () => {
   const partners = [part1, part2, part3, part4, part5, part6];
 
   return (
-    <section className="partner-sec">
-      <div className=" max-w-[1320px] mx-auto px-4">
+    <section className="partner-sec py-8 sm:py-10 md:py-16 lg:py-20">
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0">
 
         <div className=" text-center">
            <p className=" text-[#a89f82] font-quicksand uppercase">
              Our Partners
            </p>
-           <h5 className="text-6xl max-w-4xl mx-auto  mb-8 mt-4 text-[#636363] font-normal font-cormorant">
+           <h5 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl max-w-4xl mx-auto  mb-8 mt-4 text-[#636363] font-normal font-cormorant">
              Trusted Partners Powering Our Global Journey
            </h5>
-           <p className=" font-quicksand max-w-xl mx-auto mb-10 ">
+           <p className=" font-quicksand max-w-xl mx-auto mb-0 md:mb-10 ">
             Our Partners In Africa Will Make Your Dream Trip, A Trip To Never Forget
            </p>
          </div>

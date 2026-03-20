@@ -11,15 +11,15 @@ const PackageCardGridSection = ({
   onCardClick, // 👈 Added missing prop
 }) => {
   return (
-    <section className="py-16">
-      <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+    <section className="max-w-[1300px] mx-auto py-8 sm:py-10 md:py-16">
+      <div className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0">
         {/* Section Heading */}
         <div className=" text-center">
           {title && (
-            <p className=" text-[#a89f82] font-quicksand  uppercase">{title}</p>
+            <p className=" text-[#a89f82] font-quicksand  text-xs sm:text-base uppercase">{title}</p>
           )}
           {subtitle && (
-            <h5 className="text-6xl font-cormorant mb-8 mt-4 text-[#636363] capitalize font-normal">
+            <h5 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-cormorant mb-2 md:mb-8 mt-4 text-[#636363] capitalize font-normal">
               {subtitle}
             </h5>
           )}
@@ -27,7 +27,7 @@ const PackageCardGridSection = ({
 
         {/* Cards Grid */}
         {data.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 2xl:gap-8 mt-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7 2xl:gap-8 mt-16">
             {data.map((item, index) => (
               <div
                 key={item.id}
@@ -48,6 +48,7 @@ const PackageCardGridSection = ({
         </div> */}
       </div>
     </section>
+
   );
 };
 
