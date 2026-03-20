@@ -98,10 +98,10 @@ const Footer = () => {
             <h4 className="text-[#c2bfae] text-lg font-semibold mb-4  ">
               Contact
             </h4>
-            <div className=" flex flex-col space-y-2">
+            {/* <div className=" flex flex-col space-y-2">
               <p>Phone: +27(0)315352811</p>
               <p>Email:spiwe@whereto.africa</p>
-            </div>
+            </div> */}
 
           </div>
           {/* Column 4 */}

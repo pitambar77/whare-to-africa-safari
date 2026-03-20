@@ -3,31 +3,35 @@ import founder from "../../assets/fonder.webp";
 const Founder = () => {
   return (
     <>
-      <div className=" px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 py-16 ">
-        <div className=" grid grid-cols-1 md:grid-cols-2 gap-32 ">
-          <div className="">
-            {/* <h2 className=" font-cormorant text-2xl text-[#a89f82] uppercase">
-              John McMillan, CEO at Where to Africa:
-            </h2> */}
-                <p className=" font-quicksand text-[#a89f82] uppercase">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-12 md:py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center">
+          {/* LEFT CONTENT */}
+          <div>
+            {/* Subtitle */}
+            <p className="font-quicksand text-[#a89f82] uppercase text-xs sm:text-sm tracking-wide">
               John McMillan, CEO at Where to Africa:
             </p>
-            <h5 className=" font-cormorant text-6xl mb-8 mt-4 text-[#636363] capitalize font-normal">
+
+            {/* Heading */}
+            <h5 className="font-cormorant text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mt-3 mb-4 md:mb-6 text-[#636363] capitalize font-normal leading-tight">
               "Travel That Respects Africa’s Future"
             </h5>
-            <p className=" font-quicksand mb-4">
+
+            {/* Paragraphs */}
+            <p className="font-quicksand mb-4 text-sm sm:text-base text-gray-700">
               Spending time across Africa revealed how tourism decisions affect
               people and nature. Responsible travel begins with listening to
               local voices and understanding natural limits.
             </p>
-            <p className="font-quicksand mb-4">
+
+            <p className="font-quicksand mb-4 text-sm sm:text-base text-gray-700">
               “Where to Africa” was created around the belief that travel should
               benefit the places it touches. Supporting local communities,
               protecting wildlife, and respecting cultural heritage remain
               central to every journey offered.
             </p>
-          
-            <p className="font-quicksand mb-4">
+
+            <p className="font-quicksand text-sm sm:text-base text-gray-700">
               Journeys designed by “Where to Africa” are built on trust and
               long-term partnerships across Southern and East Africa. Each trip
               considers the land, the people, and what remains after visitors
@@ -37,19 +41,20 @@ const Founder = () => {
               reflects a commitment to Africa’s future, its communities, and its
               wildlife for generations to come.
             </p>
-            
           </div>
-          <div>
-            <div className=" ">
-              <img
-                src={founder}
-                alt=""
-                className=" w-full  object-cover rounded-sm "
-              />
-            </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="w-full">
+            <img
+              src={founder}
+              alt="Founder"
+              className="w-full h-[300px] sm:h-[400px] md:h-full object-cover rounded-md"
+            />
           </div>
         </div>
       </div>
+
+      {/* <div className=" px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 py-16 "> */}
     </>
   );
 };

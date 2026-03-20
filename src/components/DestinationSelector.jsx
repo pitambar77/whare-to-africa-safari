@@ -250,106 +250,221 @@ export default function DestinationHero({ speed = 15, resumeDelay = 3000 }) {
   const bgImage = active.image;
 
   return (
-    <section className="relative h-[650px] w-full overflow-hidden">
+    // <section className="relative h-[80vh] md:h-[650px] w-full overflow-hidden">
+    //   {/* Background */}
+    //   <div
+    //     className="absolute inset-0 bg-cover bg-center transition-all duration-700"
+    //     style={{ backgroundImage: `url(${bgImage})` }}
+    //   />
+
+    //   <div className="absolute inset-0 bg-black/40" />
+
+    //   <div className=" max-w-[1300px] mx-auto px-4 md:px-10 lg:px-16 xl:px-0 h-full  ">
+    //     {/* Content */}
+    //     <div className="relative z-10 flex h-full items-center ">
+    //       <div className="flex flex-col justify-center  text-white">
+    //         <h1 className="text-4xl md:text-5xl font-cormorant font-semibold mb-12">
+    //           Where Will Africa Take You?
+    //         </h1>
+
+    //         {/* Scrolling List */}
+    //         <div className="relative h-80  overflow-hidden">
+    //           <div
+    //             className="absolute top-0 left-0"
+    //             style={{
+    //               transform: `translateY(${translateY}px)`,
+    //               willChange: "transform",
+    //             }}
+    //           >
+    //             <div ref={listRef}>
+    //               {[...destinations, ...destinations].map((place, idx) => {
+    //                 const isActive =
+    //                   idx % destinations.length ===
+    //                   activeIndex % destinations.length;
+    //                 return (
+    //                   <div key={idx} data-item className="py-2 ml-4">
+    //                     <span
+    //                       onMouseEnter={() => setIsPaused(true)}
+    //                       onMouseLeave={() => setIsPaused(false)}
+    //                       onClick={() =>
+    //                         handleCityClick(idx % destinations.length)
+    //                       }
+    //                       className={`inline-block cursor-pointer text-lg font-quicksand transition-colors duration-200 ${
+    //                         isActive
+    //                           ? "text-white "
+    //                           : "text-white/60 hover:text-white"
+    //                       }`}
+    //                     >
+    //                       {place.name}
+    //                     </span>
+    //                   </div>
+    //                 );
+    //               })}
+    //             </div>
+    //           </div>
+
+    //           {/* Search box */}
+    //           <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full flex items-center pointer-events-none">
+    //             <div className="w-full flex items-center justify-start relative">
+    //               <input
+    //                 type="text"
+    //                 value={inputValue}
+    //                 onFocus={handleInputFocus}
+    //                 onBlur={handleInputBlur}
+    //                 onChange={handleInputChange}
+    //                 onKeyDown={handleKeyDown}
+    //                 placeholder="Tell us your destination ...."
+    //                 className="bg-[#f8f4e8] text-black px-4 py-2 w-96 focus:outline-none pointer-events-auto font-quicksand "
+    //               />
+    //               <button
+    //                 onClick={handleGo}
+    //                 onMouseEnter={() => setIsPaused(true)}
+    //                 className="bg-[#77775b] text-white px-4 py-2 cursor-pointer uppercase tracking-wide ml-2 pointer-events-auto"
+    //               >
+    //                 Go
+    //               </button>
+
+    //               {/* Suggestions dropdown */}
+    //               {suggestions.length > 0 && (
+    //                 <ul className="absolute top-full left-0 mt-2 bg-white/95 text-black rounded-lg shadow-lg w-72 pointer-events-auto z-50">
+    //                   {suggestions.map((s, i) => (
+    //                     <li
+    //                       key={i}
+    //                       onClick={() => handleSuggestionClick(s.name)}
+    //                       className={`px-4 py-2 cursor-pointer ${
+    //                         i === highlightIndex
+    //                           ? "bg-gray-300"
+    //                           : "hover:bg-gray-200"
+    //                       }`}
+    //                     >
+    //                       {s.name}
+    //                     </li>
+    //                   ))}
+    //                 </ul>
+    //               )}
+    //             </div>
+    //           </div>
+    //         </div>
+    //       </div>
+
+    //       {/* Bottom-right city */}
+    //       <div className="absolute bottom-6 right-10 text-white/90 text-sm">
+    //         {active.name}
+    //       </div>
+    //     </div>
+    //   </div>
+    // </section>
+    <section className="relative h-[70vh] md:h-[650px] lg:h-[80vh] 2xl:h-[90vh] w-full overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-700"
         style={{ backgroundImage: `url(${bgImage})` }}
       />
-
       <div className="absolute inset-0 bg-black/40" />
 
-      {/* Content */}
-      <div className="relative z-10 flex h-full">
-        <div className="flex flex-col justify-center px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 text-white">
-          <h1 className="text-4xl md:text-5xl font-cormorant font-semibold mb-12">
-            Where Will Africa Take You?
-          </h1>
+      {/* Container */}
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 h-full">
+        <div className="relative z-10 flex h-full items-center">
+          <div className="w-full text-white">
+            {/* Heading */}
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-cormorant font-semibold mb-8 md:mb-12 leading-tight">
+              Where Will Africa Take You?
+            </h1>
 
-          {/* Scrolling List */}
-          <div className="relative h-80  overflow-hidden">
-            <div
-              className="absolute top-0 left-0"
-              style={{
-                transform: `translateY(${translateY}px)`,
-                willChange: "transform",
-              }}
-            >
-              <div ref={listRef}>
-                {[...destinations, ...destinations].map((place, idx) => {
-                  const isActive =
-                    idx % destinations.length ===
-                    activeIndex % destinations.length;
-                  return (
-                    <div key={idx} data-item className="py-2 ml-4">
-                      <span
-                        onMouseEnter={() => setIsPaused(true)}
-                        onMouseLeave={() => setIsPaused(false)}
-                        onClick={() =>
-                          handleCityClick(idx % destinations.length)
-                        }
-                        className={`inline-block cursor-pointer text-lg font-quicksand transition-colors duration-200 ${
-                          isActive
-                            ? "text-white "
-                            : "text-white/60 hover:text-white"
-                        }`}
+            {/* Scroll Section */}
+            <div className="relative h-56 sm:h-64 md:h-80 overflow-hidden">
+              {/* List */}
+              <div
+                className="absolute top-0 left-0"
+                style={{
+                  transform: `translateY(${translateY}px)`,
+                  willChange: "transform",
+                }}
+              >
+                <div ref={listRef}>
+                  {[...destinations, ...destinations].map((place, idx) => {
+                    const isActive =
+                      idx % destinations.length ===
+                      activeIndex % destinations.length;
+
+                    return (
+                      <div
+                        key={idx}
+                        data-item
+                        className="py-1.5 sm:py-2 ml-2 sm:ml-4"
                       >
-                        {place.name}
-                      </span>
-                    </div>
-                  );
-                })}
+                        <span
+                          onMouseEnter={() => setIsPaused(true)}
+                          onMouseLeave={() => setIsPaused(false)}
+                          onClick={() =>
+                            handleCityClick(idx % destinations.length)
+                          }
+                          className={`cursor-pointer text-sm sm:text-base md:text-lg font-quicksand transition ${
+                            isActive
+                              ? "text-white"
+                              : "text-white/60 hover:text-white"
+                          }`}
+                        >
+                          {place.name}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Search Box */}
+              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full">
+                <div className="w-full max-w-[500px] flex sm:flex-row gap-2 relative">
+                  {/* Input */}
+                  <input
+                    type="text"
+                    value={inputValue}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur}
+                    onChange={handleInputChange}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Tell us your destination..."
+                    className="w-full bg-[#f8f4e8] text-black px-4 py-2 focus:outline-none font-quicksand"
+                  />
+
+                  {/* Button */}
+                  <button
+                    onClick={handleGo}
+                    onMouseEnter={() => setIsPaused(true)}
+                    className="bg-[#77775b] text-white px-4 py-2 uppercase tracking-wide"
+                  >
+                    Go
+                  </button>
+
+                  {/* Suggestions */}
+                  {suggestions.length > 0 && (
+                    <ul className="absolute top-full left-0 mt-2 w-full bg-white/95 text-black rounded-lg shadow-lg z-50">
+                      {suggestions.map((s, i) => (
+                        <li
+                          key={i}
+                          onClick={() => handleSuggestionClick(s.name)}
+                          className={`px-4 py-2 cursor-pointer ${
+                            i === highlightIndex
+                              ? "bg-gray-300"
+                              : "hover:bg-gray-200"
+                          }`}
+                        >
+                          {s.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Search box */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full flex items-center pointer-events-none">
-              <div className="w-full flex items-center justify-start relative">
-                <input
-                  type="text"
-                  value={inputValue}
-                  onFocus={handleInputFocus}
-                  onBlur={handleInputBlur}
-                  onChange={handleInputChange}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Tell us your destination ...."
-                  className="bg-[#f8f4e8] text-black px-4 py-2 w-96 focus:outline-none pointer-events-auto font-quicksand "
-                />
-                <button
-                  onClick={handleGo}
-                  onMouseEnter={() => setIsPaused(true)}
-                  className="bg-[#77775b] text-white px-4 py-2 cursor-pointer uppercase tracking-wide ml-2 pointer-events-auto"
-                >
-                  Go
-                </button>
-
-                {/* Suggestions dropdown */}
-                {suggestions.length > 0 && (
-                  <ul className="absolute top-full left-0 mt-2 bg-white/95 text-black rounded-lg shadow-lg w-72 pointer-events-auto z-50">
-                    {suggestions.map((s, i) => (
-                      <li
-                        key={i}
-                        onClick={() => handleSuggestionClick(s.name)}
-                        className={`px-4 py-2 cursor-pointer ${
-                          i === highlightIndex
-                            ? "bg-gray-300"
-                            : "hover:bg-gray-200"
-                        }`}
-                      >
-                        {s.name}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+            {/* Bottom Right */}
+            <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-10 text-white/90 text-xs sm:text-sm">
+              {active.name}
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Bottom-right city */}
-      <div className="absolute bottom-6 right-10 text-white/90 text-sm">
-        {active.name}
       </div>
     </section>
   );
