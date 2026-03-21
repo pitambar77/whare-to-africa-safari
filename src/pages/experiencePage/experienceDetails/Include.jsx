@@ -21,12 +21,12 @@ const Include = ({ includes = [] }) => {
   if (!includes.length) return null;
 
   return (
-    <section className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 pb-16">
-      <h2 className="text-6xl mb-16 text-[#636363] capitalize font-cormorant text-center">
+    <section className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16">
+      <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-6 sm:mb-10 md:mb-16 text-[#636363] capitalize font-cormorant text-center">
         What's Included
       </h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-6">
+      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-x-3 sm:gap-x-5 md:gap-x-8 gap-y-4 md:gap-y-6">
         {includes.map((item) => (
           <InclusionCard
             key={item._id}

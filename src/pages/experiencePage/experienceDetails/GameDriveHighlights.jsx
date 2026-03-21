@@ -119,7 +119,7 @@ const GameDriveCard = ({ image, title, description }) => (
       <img
         src={image}
         alt={title}
-        className="w-full h-auto object-cover rounded-sm aspect-[3.5/5] shadow-sm"
+        className="w-full h-[450px] md:h-auto object-cover rounded-sm aspect-[3.5/5] shadow-sm"
       />
     </div>
     <h3 className="text-2xl font-cormorant font-semibold text-gray-800 mb-2 leading-tight">
@@ -148,13 +148,13 @@ const GameDriveHighlights = ({
   }
 
   return (
-    <section className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 py-16 relative">
+    <section className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16 relative">
       {/* Section Heading */}
       <div className=" text-center">
-        <p className=" text-[#a89f82] uppercase font-quicksand ">
+        <p className=" text-[#a89f82] uppercase text-sm md:text-base font-quicksand ">
           our highlits
         </p>
-        <h2 className="text-6xl mb-16 mt-6 text-[#636363] capitalize font-cormorant text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-6 sm:mb-10 md:mb-16 mt-4 text-[#636363] capitalize font-cormorant text-center">
           {sectionTitle}
         </h2>
       </div>

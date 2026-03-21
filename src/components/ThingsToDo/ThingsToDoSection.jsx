@@ -42,29 +42,32 @@ const ThingsToDoSection = ({
   if (!items || !items.length) return null;
 
   return (
-    <section className="py-16 relative">
-      {/* --- Heading Section --- */}{" "}
-      <div className="text-center max-w-6xl mx-auto mb-14 font-cormorant">
-        {" "}
-        {/* <p className="text-2xl md:text-3xl font-normal text-[#a89f82] uppercase mb-6"> {subtitle || "Things to Do"} </p> */}{" "}
-        <p className=" font-quicksand text-[#a89f82] uppercase mb-6">
+    <section className=" py-8 sm:py-10 md:py-16 relative">
+      {/* --- Heading Section --- */}
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0">
+        <div className="text-center max-w-6xl mx-auto mb-14 font-cormorant">
           {" "}
-          {subtitle || "Things to Do"}{" "}
-        </p>{" "}
-        <h2 className="text-6xl mb-10 text-[#636363] capitalize font-normal">
-          {" "}
-          {title}{" "}
-        </h2>{" "}
-        {descriptions.length > 0 && (
-          <div className="font-quicksand space-y-5">
+          {/* <p className="text-2xl md:text-3xl font-normal text-[#a89f82] uppercase mb-6"> {subtitle || "Things to Do"} </p> */}{" "}
+          <p className=" font-quicksand text-sm md:text-base text-[#a89f82] uppercase mb-6">
             {" "}
-            {descriptions.map((block, index) => (
-              <p key={index}>{block.content}</p>
-            ))}{" "}
-          </div>
-        )}{" "}
+            {subtitle || "Things to Do"}{" "}
+          </p>{" "}
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-10 text-[#636363] capitalize font-normal">
+            {" "}
+            {title}{" "}
+          </h2>{" "}
+          {descriptions.length > 0 && (
+            <div className="font-quicksand space-y-5">
+              {" "}
+              {descriptions.map((block, index) => (
+                <p key={index}>{block.content}</p>
+              ))}{" "}
+            </div>
+          )}{" "}
+        </div>
       </div>
-      <div className="relative pl-4 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-28">
+
+      <div className="relative w-full 2xl:max-w-[1300px] 2xl:mx-auto pl-4 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-28">
         <Swiper
           modules={[Navigation]}
           slidesPerView={2.5}

@@ -398,21 +398,6 @@ const DestinationDetails = () => {
 
   const [destination, setDestination] = useState(null);
 
-  // useEffect(() => {
-  //   const fetchRegion = async () => {
-  //     try {
-  //       setLoading(true);
-  //       const res = await getRegionBySlug(areaName);
-  //       setRegion(res.data);
-  //     } catch (err) {
-  //       console.error("Failed to load region:", err);
-  //       setError("Failed to load region data.");
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-  //   fetchRegion();
-  // }, [areaName]);
 
   useEffect(() => {
     const fetchRegion = async () => {

@@ -80,7 +80,7 @@ const SafariCard = ({ item }) => {
       </div>
 
       {item.nights && (
-        <div className="absolute top-4 right-4 bg-[#aaa086] text-white text-sm font-semibold px-3 py-1 rounded-md font-quicksand">
+        <div className="absolute top-4 text-xs md:text-sm right-4 bg-[#aaa086] text-white text-sm font-semibold px-3 py-1 rounded-md font-quicksand">
           {item.nights} Nights
         </div>
       )}
@@ -92,9 +92,9 @@ const SafariCard = ({ item }) => {
             {item.country}
           </div>
         )}
-        <div className="mb-4 font-cormorant text-3xl line-clamp-3">{item.title}</div>
+        <div className="mb-4 font-cormorant text-xl sm:text-2xl md:text-3xl line-clamp-3">{item.title}</div>
         {item.price && (
-          <div className="mt-1 mb-4 font-quicksand">
+          <div className="mt-1 mb-4 text-sm md:text-base font-quicksand">
             Guide Price <span className=" font-semibold">{(item.price).toLocaleString()}</span>  Per Person
           </div>
         )}

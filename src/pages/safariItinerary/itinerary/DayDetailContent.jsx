@@ -35,52 +35,19 @@ const DayDetailContent = ({
             <span className="font-medium text-lg">{accommodationName}</span>
           </div>
         )}
-
-        {/* Activities / Schedule */}
-        {/* {activities.length > 0 && (
-          <div className="mt-8 space-y-6">
-            <h4 className="text-lg font-semibold text-[#827659] mb-2">
-              Daily Highlights
-            </h4>
-            {activities.map((activity, idx) => (
-              <ActivitySection key={idx} {...activity} />
-            ))}
-          </div>
-        )} */}
       </div>
 
-      {/* RIGHT SIDE */}
-      {/* {image.length > 0 && (
-        <div className=" md:w-1/2">
-          {image.map((img, index) => (
-            <div
-              key={index}
-              className="rounded-md overflow-hidden shadow-md bg-gray-200"
-            >
-              <img
-                src={img}
-                alt={`Itinerary ${index}`}
-                className="object-cover w-full h-[400px]"
-              />
-            </div>
-          ))}
-          
+      {image && (
+        <div className="md:w-1/2">
+          <div className="rounded-md overflow-hidden shadow-md bg-gray-200">
+            <img
+              src={image}
+              alt="Itinerary"
+              className="object-cover w-full h-full "
+            />
+          </div>
         </div>
-      )} */}
-
-{image && (
-  <div className="md:w-1/2">
-    <div className="rounded-md overflow-hidden shadow-md bg-gray-200">
-      <img
-        src={image}
-        alt="Itinerary"
-        className="object-cover w-full h-[400px]"
-      />
-    </div>
-  </div>
-)}
-
-
+      )}
     </div>
   );
 };

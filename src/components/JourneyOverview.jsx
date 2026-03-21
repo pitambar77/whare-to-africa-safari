@@ -22,7 +22,7 @@ const JourneyOverview = ({
       <div className="text-center">
         <p className="text-[#aaa086]  font-quicksand text-xs md:text-base  uppercase">{subtitle}</p>
         <div className="max-w-xl mx-auto my-4">
-          <h5 className=" text-3xl sm:text-4xl md:text-6xl font-medium leading-[1.2] text-[#686868]">
+          <h5 className=" text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-medium leading-[1.2] text-[#686868]">
             {title}
           </h5>
         </div>
@@ -39,7 +39,7 @@ const JourneyOverview = ({
           <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
            {level}
           </p>
-          <p className=" text-xl md:text-2xl font-quicksand text-[#686868]">{days}</p>
+          <p className=" text-lg md:text-2xl font-quicksand text-[#686868]">{days}</p>
         </div>
 
         {/* From Price */}
@@ -47,7 +47,7 @@ const JourneyOverview = ({
           <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelsec}
           </p>
-          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{price}</p>
+          <p className="text-lg md:text-2xl font-quicksand text-[#686868]">{price}</p>
         </div>
 
         {/* Journey Type */}
@@ -55,7 +55,7 @@ const JourneyOverview = ({
           <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelthird}
           </p>
-          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{journeyType}</p>
+          <p className="text-lg md:text-2xl font-quicksand text-[#686868]">{journeyType}</p>
         </div>
 
         {/* Time of Year */}
@@ -63,7 +63,7 @@ const JourneyOverview = ({
           <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelfourth}
           </p>
-          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{timeOfYear}</p>
+          <p className="text-lg md:text-2xl font-quicksand text-[#686868]">{timeOfYear}</p>
         </div>
 
         {/* Cities & Landmarks */}

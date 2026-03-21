@@ -14,7 +14,6 @@ import IncludeExl from "./IncludeExl";
 import ItineraryDetailsSkeleton from "../../components/skeletons/ItineraryDetailsSkeleton";
 import PageNotFound from "../PageNotFound";
 
-
 const SafariItinerary = () => {
   const itineraryData = [
     {
@@ -220,83 +219,72 @@ const SafariItinerary = () => {
   }, [slug]);
 
   if (loading) return <ItineraryDetailsSkeleton />;
-  if (!trip) return <PageNotFound/>;
+  if (!trip) return <PageNotFound />;
 
   return (
     <>
-      <div className="  mt-10 font-cormorant">
-        <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 mt-10 font-cormorant">
+        <div className="">
           <div className=" font-cormorant text-center ">
-            <p className=" text-[#aaa086] font-quicksand uppercase">
+            <p className=" text-[#aaa086]  font-quicksand text-xs md:text-base  uppercase">
               {trip.subtitle}
             </p>
-            <div className=" max-w-3xl mx-auto mt-4">
-              <h5 className=" text-[64px] font-medium text-center leading-[1.2] text-[#686868]">
-                {/* Wildlife Odyssey: South Africa, Botswana & Zimbabwe */}
+            <div className=" max-w-3xl mx-auto my-4">
+              <h5 className=" text-3xl sm:text-4xl md:text-6xl font-medium leading-[1.2] text-[#686868]">
                 {trip.title}
               </h5>
             </div>
-            <p className=" max-w-xl mx-auto mt-4 mb-10 tracking-wide font-quicksand text-[#686868] text-lg capitalize">
-              {/* All Departures are even smaller groups limited to 18 where to
-              africa travel guests */}
+            <p className=" max-w-xl mx-auto mt-4 mb-4 md:mb-10 tracking-wide font-quicksand text-[#686868] text-lg capitalize">
               {trip.description}
             </p>
           </div>
 
-          <div className=" flex flex-col md:flex-row justify-center  gap-8 md:gap-8  py-10">
-            {/* Days */}
-            <div className="text-center">
-              <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
-                Travelers
-              </p>
-              <p className="text-2xl font-quicksand text-[#686868]">
-                {trip.rating}
-              </p>
-            </div>
+          <div className=" overflow-x-auto md:overflow-visible py-8 md:py-10 mt-0 md:mt-6">
+            <div className="flex md:flex-row md:justify-center md:gap-8 gap-4 min-w-max md:min-w-0">
+              {/* Days */}
+              <div className="text-center min-w-[140px] ">
+                <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+                  Travelers
+                </p>
+                <p className=" text-lg md:text-2xl font-quicksand text-[#686868]">
+                  {trip.rating}
+                </p>
+              </div>
 
-            {/* From Price */}
-            <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-              <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
-                From (Per Person)
-              </p>
-              <p className="text-2xl font-quicksand text-[#686868]">
-                {trip.price}
-              </p>
-            </div>
+              {/* From Price */}
+              <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+                <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+                  From (Per Person)
+                </p>
+                <p className="text-lg md:text-2xl font-quicksand text-[#686868]">
+                  {trip.price}
+                </p>
+              </div>
 
-            {/* Journey Type */}
-            {/* <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-              <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
-                Journey Type
-              </p>
-              <p className="text-2xl font-quicksand text-[#686868]">
-                River Cruise
-              </p>
-            </div> */}
+              {/* Journey Type */}
+              <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+                <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+                  Days
+                </p>
+                <p className="text-lg md:text-2xl font-quicksand text-[#686868]">
+                  {trip.duration}
+                </p>
+              </div>
 
-            {/* Time of Year */}
-            <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-              <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
-                Days
-              </p>
-              <p className="text-2xl font-quicksand text-[#686868]">
-                {trip.duration}
-              </p>
-            </div>
-
-            {/* Cities & Landmarks */}
-            <div className="text-center md:border-l md:border-gray-300 md:pl-8 max-w-xs">
-              <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
-                Places to Visit
-              </p>
-              <p className="text-xl font-quicksand text-[#686868] leading-relaxed">
-                {/* Amsterdam, Basel, Baden-Baden, Lucerne, Köln */}
-                {trip.location}
-              </p>
+              {/* Time of Year */}
+              <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+                <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+                  Places to Visit
+                </p>
+                <p className="text-lg md:text-2xl font-quicksand text-[#686868]">
+                  {trip.location}
+                </p>
+              </div>
             </div>
           </div>
+
           <div>
-            <img src={trip.image} className=" h-[650px] w-full object-cover" />
+            <img src={trip.image} className=" h-full md:h-[650px] w-full object-cover" />
           </div>
         </div>
       </div>
@@ -311,10 +299,10 @@ const SafariItinerary = () => {
           <img src={map} alt="" className="w-full" />
         </div> */}
 
-        <div className="max-w-5xl mx-auto pb-16">
+        <div className=" w-full md:max-w-5xl  mx-auto pb-8 md:pb-16">
           {trip.link ? (
             <div
-              className="w-full h-[800px]"
+              className="w-full h-[400px] md:h-[600px]"
               dangerouslySetInnerHTML={{ __html: trip.link }}
             />
           ) : (
@@ -334,9 +322,9 @@ const SafariItinerary = () => {
         />
       </div> */}
 
-      <div className=" py-10">
+      <div className=" py-8 md:py-10">
         <IncludeExl
-        aboutBooking={trip.aboutBooking}
+          aboutBooking={trip.aboutBooking}
           requirements={trip.requirements}
         />
       </div>
@@ -354,7 +342,7 @@ const SafariItinerary = () => {
       {/* {openForm && (
         <ItinenaryForm onClose={() => setOpenForm(false)} trip={trip} />
       )} */}
-<ItinenaryForm trip={trip}/>
+      <ItinenaryForm trip={trip} />
 
       <JourneysCarousel />
     </>

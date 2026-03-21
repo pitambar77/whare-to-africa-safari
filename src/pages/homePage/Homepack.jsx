@@ -76,6 +76,7 @@ const Homepack = () => {
         }
       />
 
+
       {/* Tabs Section */}
       <div className="px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
         <div className="w-full relative md:my-14 my-10">

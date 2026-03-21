@@ -102,8 +102,8 @@ const ActivitiesSection = ({ title, subtitle, description, activities = [] }) =>
     <div className="bg-[#faf5e9]">
       <Overview title={title} subtitle={subtitle} description={description} />
 
-      <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-10">
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-5 md:gap-y-10 gap-x-10">
           {activities.map((item, index) => (
             <div
               key={index}
