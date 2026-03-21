@@ -470,17 +470,42 @@ max-width:300px;
       );
 
       map.current.on("load", () => {
-        map.current.setPaintProperty("water", "fill-color", "#aba186");
-        map.current.setPaintProperty("land", "background-color", "#f3efe6");
+        map.current.setPaintProperty("water", "fill-color", "#f9f4ec");
+        map.current.setPaintProperty("land", "background-color", "#f7e0b5");
 
         if (map.current.getLayer("landcover")) {
-          map.current.setPaintProperty("landcover", "fill-color", "#e8e3d6");
+          map.current.setPaintProperty("landcover", "fill-color", "#f7e0b5");
         }
 
         if (map.current.getLayer("road")) {
-          map.current.setPaintProperty("road", "line-color", "#ab8c51");
+          map.current.setPaintProperty("road", "line-color", "#ae8134");
         }
 
+        map.current.addLayer({
+          id: "country-borders",
+          type: "line",
+          source: "composite",
+          "source-layer": "admin",
+          filter: ["==", "admin_level", 0],
+          paint: {
+            "line-color": "#c2baa5",
+            "line-width": 1.2,
+            "line-opacity": 0.7,
+          },
+        });
+
+        map.current.addLayer({
+          id: "region-borders",
+          type: "line",
+          source: "composite",
+          "source-layer": "admin",
+          filter: ["==", "admin_level", 1],
+          paint: {
+            "line-color": "#ab8c51",
+            "line-width": 0.6,
+            "line-opacity": 0.5,
+          },
+        });
         map.current.getStyle().layers.forEach((layer) => {
           if (layer.type === "symbol" && layer.layout?.["text-field"]) {
             map.current.setLayoutProperty(layer.id, "text-font", [
@@ -489,7 +514,6 @@ max-width:300px;
             ]);
           }
         });
-
         map.current.getStyle().layers.forEach((layer) => {
           if (layer.type === "symbol" && layer.layout?.["text-field"]) {
             map.current.setLayoutProperty(layer.id, "text-size", 12); // 🔥 smaller text
@@ -507,7 +531,7 @@ max-width:300px;
 
   return (
     <>
-      <div className=" py-8 sm:py-10 md:py-16 2xl:py-20">
+      <div className=" ">
         <div className=" text-center px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 flex flex-col items-center bg-white mb-4 md:mb-8">
           <p className=" text-[#a89f82] uppercase text-xs sm:text-base font-quicksand">
             Land Tours & Cruises

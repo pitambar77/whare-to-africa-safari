@@ -577,14 +577,15 @@ const PackageList = () => {
   // RENDER
   // =============================
   return (
-    <div className="pb-16 bg-[#fbf6ea]">
+    <div className=" bg-[#fbf6ea]">
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16">
       <Overview
         title="Travel Made Easy"
         subtitle={`"Where to Africa" designs safari packages that bring together wildlife, landscapes, and culture into a clear, carefully planned journey.`}
         description="Each package across Africa balances game drives, scenic routes, quality accommodation, and local expertise, ensuring your experience is organised, comfortable, and genuinely fulfilling throughout your time away."
       />
 
-      <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+      <div className="">
         <Filters
           destinations={destinations}
           regions={regions}
@@ -600,7 +601,7 @@ const PackageList = () => {
         />
 
         {currentCards.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {currentCards.map((item) => (
               <SafariCard
                 key={item.id}
@@ -623,7 +624,7 @@ const PackageList = () => {
             </button>
           )}
 
-         {renderPagination()}
+          {renderPagination()}
 
           {currentPage < totalPages && (
             <button
@@ -635,6 +636,7 @@ const PackageList = () => {
           )}
         </div>
       </div>
+       </div>
     </div>
   );
 };

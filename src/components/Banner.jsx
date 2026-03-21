@@ -34,7 +34,7 @@ import React from "react";
 
 const Banner = ({ title, subtitle, imageUrl }) => {
   return (
-    <div className="relative h-[70vh] md:h-[650px] lg:h-[80vh] 2xl:h-[90vh]">
+    <div className="relative h-[40vh] md:h-[650px] lg:h-[80vh] 2xl:h-[90vh]">
       
       {/* Background Image */}
       <img
@@ -47,11 +47,11 @@ const Banner = ({ title, subtitle, imageUrl }) => {
       <div className="absolute inset-0 bg-black/40"></div>
 
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col justify-center px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 text-white">
+      <div className="absolute inset-0 flex flex-col justify-center max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 h-full text-white">
         
         {/* Title */}
         <h1 className="font-cormorant font-semibold capitalize leading-tight 
-          text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl mb-3 md:mb-4">
+          text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-3 md:mb-4">
           {title}
         </h1>
 

@@ -1,11 +1,8 @@
-
-
 import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import SafariCard from "../pages/Accomodation/LandingPage/SafariCard";
 import Filters from "./Filters";
 import Overview from "./Overview";
-
 
 const SafariList = () => {
   const [destinationData, setDestinationData] = useState([]);
@@ -40,7 +37,6 @@ const SafariList = () => {
   // DESTINATIONS DROPDOWN
   // =============================
 
-
   const destinations = useMemo(() => {
     return destinationData
       .filter((destination) =>
@@ -60,7 +56,6 @@ const SafariList = () => {
   // =============================
   // REGION DROPDOWN
   // =============================
- 
 
   const regions = useMemo(() => {
     if (!selectedDestination) return [];
@@ -98,12 +93,12 @@ const SafariList = () => {
             title: acc.name,
             price: acc.pricePerPerson || "",
             // parseFloat(acc.pricePerPerson?.replace(/[^0-9.]/g, "")) || 0,
-            nights: Number(acc.nightsStay ) || 0,
+            nights: Number(acc.nightsStay) || 0,
             image: acc.landingImage || acc.bannerImages?.[0] || "",
             slug: acc.slug,
             destination: destination.name.trim(),
             region: region.name.trim(),
-            labeldata:"Ratings"
+            labeldata: "Ratings",
           });
         });
       });
@@ -242,62 +237,68 @@ const SafariList = () => {
   // RENDER
   // =============================
   return (
-    <div className="pb-16 bg-[#fbf6ea]">
-      <Overview
-        title="Signature Safari Stays"
-        subtitle="Handpicked lodges and camps across Africa are designed for comfort, location advantage, privacy, and an authentic connection with the surrounding landscapes."
-        description="Accommodation defines the tone of your safari. Where to Africa collaborates with distinguished lodges and camps that offer privacy, comfort, thoughtful service, and a strong sense of place."
-      />
-
-      <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
-        <Filters
-          destinations={destinations}
-          regions={regions}
-          selectedDestination={selectedDestination}
-          setSelectedDestination={setSelectedDestination}
-          selectedRegion={selectedRegion}
-          setSelectedRegion={setSelectedRegion}
-          selectedPriceRange={selectedPriceRange}
-          setSelectedPriceRange={setSelectedPriceRange}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
-          onReset={handleReset}
+    <div className=" bg-[#fbf6ea]">
+      <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16">
+        <Overview
+          title="Signature Safari Stays"
+          subtitle="Handpicked lodges and camps across Africa are designed for comfort, location advantage, privacy, and an authentic connection with the surrounding landscapes."
+          description="Accommodation defines the tone of your safari. Where to Africa collaborates with distinguished lodges and camps that offer privacy, comfort, thoughtful service, and a strong sense of place."
         />
 
-        {/* Cards */}
-        {currentCards.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {currentCards.map((item) => (
-              <SafariCard key={item.id} safari={item} link={`/accommodation/${item.slug}`} />
-            ))}
+        <div className="">
+          <Filters
+            destinations={destinations}
+            regions={regions}
+            selectedDestination={selectedDestination}
+            setSelectedDestination={setSelectedDestination}
+            selectedRegion={selectedRegion}
+            setSelectedRegion={setSelectedRegion}
+            selectedPriceRange={selectedPriceRange}
+            setSelectedPriceRange={setSelectedPriceRange}
+            sortBy={sortBy}
+            setSortBy={setSortBy}
+            onReset={handleReset}
+          />
+
+          {/* Cards */}
+          {currentCards.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
+              {currentCards.map((item) => (
+                <SafariCard
+                  key={item.id}
+                  safari={item}
+                  link={`/accommodation/${item.slug}`}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-gray-600 mt-10">
+              No accommodations found.
+            </p>
+          )}
+
+          {/* Pagination */}
+          <div className="flex justify-center items-center mt-12 gap-2 flex-wrap">
+            {currentPage > 1 && (
+              <button
+                onClick={() => setCurrentPage(currentPage - 1)}
+                className="px-4 py-2 bg-white cursor-pointer border text-[#aaa086] rounded-md"
+              >
+                Prev
+              </button>
+            )}
+
+            {renderPagination()}
+
+            {currentPage < totalPages && (
+              <button
+                onClick={() => setCurrentPage(currentPage + 1)}
+                className="px-4 py-2 bg-[#aaa086] cursor-pointer text-white rounded-md"
+              >
+                Next
+              </button>
+            )}
           </div>
-        ) : (
-          <p className="text-center text-gray-600 mt-10">
-            No accommodations found.
-          </p>
-        )}
-
-        {/* Pagination */}
-        <div className="flex justify-center items-center mt-12 gap-2 flex-wrap">
-          {currentPage > 1 && (
-            <button
-              onClick={() => setCurrentPage(currentPage - 1)}
-              className="px-4 py-2 bg-white cursor-pointer border text-[#aaa086] rounded-md"
-            >
-              Prev
-            </button>
-          )}
-
-          {renderPagination()}
-
-          {currentPage < totalPages && (
-            <button
-              onClick={() => setCurrentPage(currentPage + 1)}
-              className="px-4 py-2 bg-[#aaa086] cursor-pointer text-white rounded-md"
-            >
-              Next
-            </button>
-          )}
         </div>
       </div>
     </div>

@@ -170,20 +170,6 @@ const BotswanaLandingPage = () => {
         />
 
         {/* ===== Regions Section ===== */}
-        {/* {regions?.length > 0 && (
-          <DestinationGrid
-            data={regions.
-              map((region) => ({
-              name: region.name,
-              image: region.image,
-              alt: region.description,
-              path: `/${slug}/${region.slug}`,
-            }))}
-            title=""
-            buttonText={`More ${destination?.name || "Destination"} Areas`}
-            onButtonClick={() => console.log("Load more areas")}
-          />
-        )} */}
 
         {regions?.length > 0 && (
           <DestinationGrid
@@ -206,59 +192,9 @@ const BotswanaLandingPage = () => {
             title=""
           />
         )}
-
-        {/* {regions?.length > 0 && (
-          <DestinationGrid
-            data={regions
-              .filter(
-                (region) => !region.name?.toLowerCase().includes("package"),
-              )
-              .map((region) => ({
-                name: region.name,
-                image: region.image,
-                alt: region.description,
-                path: `/${slug}/${region.slug}`,
-              }))}
-            title=""
-            // buttonText={`More ${destination?.name || "Destination"} Areas`}
-            // onButtonClick={() => console.log("Load more areas")}
-          />
-        )} */}
       </div>
 
       {/* ===== Trips Section ===== */}
-      {/* {trips?.length > 0 && (
-        // <PackageCardGridSection
-        //   title="Your Journeys"
-        //   subtitle={`${destination?.name || "Botswana"} Trips to Inspire`}
-        //   data={trips.map((trip) => ({
-        //     id: trip._id,
-        //     title: trip.title,
-        //     country: destination?.name,
-        //     image: trip.image,
-        //     price: trip.price,
-        //     nights: trip.duration,
-        //   }))}
-        //   CardComponent={SafariCard}
-        //   emptyMessage="No trips found."
-        // />
-
-        <PackageCardGridSection
-  title="Your Journeys"
-  subtitle={`${destination?.name || "Botswana"} Trips to Inspire`}
-  data={trips.map((trip) => ({
-    id: trip._id,
-    title: trip.title,
-    country: destination?.name,
-    image: trip.image,
-    price: trip.price,
-    nights: trip.duration,
-  }))}
-  CardComponent={SafariCard}
-  onCardClick={(id) => navigate(`/trip/${id}`)} // 👈 Add this
-  emptyMessage="No trips found."
-/>
-      )} */}
 
       {allTrips?.length > 0 && (
         <PackageCardGridSection
@@ -279,21 +215,6 @@ const BotswanaLandingPage = () => {
       )}
 
       {/* ===== Experience Carousel ===== */}
-      {/* {experienceData && experienceData.gallery?.images?.length > 0 && (
-        <ExperienceCarousel
-          title="Guest Favorites"
-          description={experienceData.gallery?.description || ""}
-          data={experienceData.gallery.images.map((img) => ({
-             id: experienceData._id, // ✅ include id for navigation
-            image: img.image,
-            title: experienceData.bannerTitle,
-          }))}
-          onCardClick={(id) => navigate(`/experience/${id}`)} // 👈 Add this
-        />
-      )} */}
-
-      {/* ===== Experience Carousel ===== */}
-     
 
       {allExperiences?.length > 0 && (
         <ExperienceCarousel
@@ -308,38 +229,7 @@ const BotswanaLandingPage = () => {
         />
       )}
 
-      {/* {allExperiences?.length > 0 && (
-        <ExperienceCarousel
-          title="Our Experiences"
-          description={`Explore ${destination.name} Experiences`}
-          data={allExperiences.map((exp) => ({
-            id: exp.slug,
-            image: exp.bannerImage,
-            title: exp.bannerTitle,
-          }))}
-          onCardClick={(slug) => navigate(`/experience/${slug}`)}
-        />
-      )} */}
-
       {/* ===== Accommodations Section ===== */}
-
-      {/* {allAccommodations?.length > 0 && (
-        <AccommodationGrid
-          title="Overnight Accommodations"
-          subtitle={`Places to Stay in ${destination?.name || " Africa"}`}
-          data={allAccommodations
-            .slice(0, 12) // ✅ limit to 12
-            .map((acc) => ({
-              id: acc.slug,
-              image: acc.bannerImages?.[0],
-              nights: `Ratings ${acc.nightsStay || ""}`,
-              title: acc.name,
-              location: acc.location,
-              tag: acc.bannerDescription,
-            }))}
-          onCardClick={(slug) => navigate(`/accommodation/${slug}`)}
-        />
-      )} */}
 
       <div ref={accommodationRef}>
         {regionAccommodations.length > 0 && (
@@ -411,53 +301,6 @@ const BotswanaLandingPage = () => {
           </AccommodationGrid>
         )}
       </div>
-      {/* {regionAccommodations.length > 0 && (
-        <div className="">
-          <div className="">
-            <div className="flex flex-wrap justify-center gap-4 mb-10">
-              {regionAccommodations.map((region, index) => (
-                <button
-                  key={region.slug}
-                  onClick={() => setActiveRegion(index)}
-                  className={`px-6 py-2 text-sm uppercase border rounded transition
-              ${
-                activeRegion === index
-                  ? "bg-[#ac9e86] text-white border-[#ac9e86]"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-[#ac9e86] hover:text-white"
-              }`}
-                >
-                  {region.regionName}
-                </button>
-              ))}
-            </div>
-
-            <AccommodationGrid
-              title="Overnight Accommodations"
-              subtitle={`Places to Stay in ${destination?.name || " Africa"}`}
-              data={regionAccommodations[activeRegion]?.accommodations
-                ?.slice(0, 12)
-                .map((acc) => ({
-                  id: acc.slug,
-                  image: acc.bannerImages?.[0],
-                  nights: `Ratings ${acc.nightsStay || ""}`,
-                  title: acc.name,
-                  location: acc.location,
-                  tag: acc.bannerDescription,
-                }))}
-              onCardClick={(slug) => navigate(`/accommodation/${slug}`)}
-            />
-          </div>
-        </div>
-      )} */}
-
-      {/* ===== Travel Guide / Journeys Section ===== */}
-      {/* {journeys.length > 0 && (
-        <TravelguideSection
-          heading="Journey Collection"
-          subheading="On Safari with Where to Africa"
-          journeys={journeys}
-        />
-      )} */}
 
       {travelGuides.length > 0 && (
         <TravelguideSection
@@ -474,12 +317,6 @@ const BotswanaLandingPage = () => {
           }))}
         />
       )}
-
-      {/* <TravelguideSection
-      heading="Journey Collection"
-      subheading="On Safari with Where to Africa"
-      journeys={travelguide}
-    /> */}
     </div>
   );
 };

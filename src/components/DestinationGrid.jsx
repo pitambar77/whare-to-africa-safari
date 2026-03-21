@@ -26,21 +26,21 @@ const DestinationGrid = ({
       )}
 
       {/* Destination Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-4 lg:gap-y-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         {data.map((item, index) => (
           <div
             key={item.name}
             onClick={() => navigate(item.path || "#")}
-            className="flex items-center rounded-[3px] bg-white transition duration-300 cursor-pointer h-24 sm:h-28 lg:h-24 hover:shadow-md hover:scale-[1.02]"
-            style={
-              index % 3 === 0 || index % 3 === 1 ? { marginRight: "2rem" } : {}
-            }
+            className="flex items-center rounded-[3px] overflow-hidden bg-white transition duration-300 cursor-pointer  hover:shadow-md hover:scale-[1.02]"
+            // style={
+            //   index % 3 === 0 || index % 3 === 1 ? { marginRight: "2rem" } : {}
+            // }
           >
-            <div className="flex-shrink-0 w-24 sm:w-24 h-full">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-24 md:h-24 flex-shrink-0">
               <img
                 src={item.image}
                 alt={item.alt || item.name}
-                className="w-full h-full object-cover rounded-l-[3px]"
+                className="w-full h-full object-cover "
               />
             </div>
             <div className="flex-grow p-4 font-cormorant">

@@ -56,16 +56,17 @@ const ExperienceList = () => {
   // RENDER
   // =============================
   return (
-    <div className="pb-16 bg-[#fbf6ea]">
+    <div className=" bg-[#fbf6ea]">
+       <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 pb-8 sm:pb-10 md:pb-16">
       <Overview
         title="Journey Into Africa "
         subtitle="“Where to Africa” brings you closer to wild places, local stories, and small details most travellers miss completely on safari trips."
         description="Choose experiences across Zambia, Zimbabwe, South Africa, Botswana, Tanzania, Kenya, and Namibia, including game drives, guided walks, river journeys, desert days, and cultural visits, all smoothly planned to suit the seasons, your comfort, and your pace."
       />
 
-      <div className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+      <div className="">
         {currentCards.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
             {currentCards.map((item) => (
               <SafariCard
                 key={item.id}
@@ -116,6 +117,7 @@ const ExperienceList = () => {
             )}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

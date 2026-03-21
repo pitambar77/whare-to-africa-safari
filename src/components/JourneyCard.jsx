@@ -22,6 +22,7 @@ const JourneyCard = ({ image, title, description, link }) => {
         <p className="text-gray-500 mb-4 font-quicksand leading-relaxed">
           {description}
         </p>
+        <div className="flex justify-end md:justify-start">
         <Link
           to={link || "#"}
           className="text-[#a89f82] font-medium font-quicksand inline-flex items-center group"
@@ -29,6 +30,7 @@ const JourneyCard = ({ image, title, description, link }) => {
           Read More
           <HiArrowLongRight className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
+        </div>
       </div>
     </div>
   );
