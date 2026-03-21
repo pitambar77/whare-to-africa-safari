@@ -17,12 +17,12 @@ const JourneyOverview = ({
   levelfourth,
 }) => {
   return (
-    <section className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28 mt-10 font-cormorant">
+    <section className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 mt-10 font-cormorant">
       {/* Header Section */}
       <div className="text-center">
-        <p className="text-[#aaa086]  font-quicksand  uppercase">{subtitle}</p>
-        <div className="max-w-xl mx-auto mt-4">
-          <h5 className="text-[64px] font-medium leading-[1.2] text-[#686868]">
+        <p className="text-[#aaa086]  font-quicksand text-xs md:text-base  uppercase">{subtitle}</p>
+        <div className="max-w-xl mx-auto my-4">
+          <h5 className=" text-3xl sm:text-4xl md:text-6xl font-medium leading-[1.2] text-[#686868]">
             {title}
           </h5>
         </div>
@@ -32,37 +32,38 @@ const JourneyOverview = ({
       </div>
 
       {/* Details Row */}
-      <div className="flex flex-col md:flex-row justify-center gap-8 md:gap-8 py-10 mt-6">
+      <div className=" overflow-x-auto md:overflow-visible py-8 md:py-10 mt-0 md:mt-6">
+         <div className="flex md:flex-row md:justify-center md:gap-8 gap-4 min-w-max md:min-w-0">
         {/* Days */}
-        <div className="text-center">
-          <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+        <div className="text-center min-w-[140px] ">
+          <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
            {level}
           </p>
-          <p className="text-2xl font-quicksand text-[#686868]">{days}</p>
+          <p className=" text-xl md:text-2xl font-quicksand text-[#686868]">{days}</p>
         </div>
 
         {/* From Price */}
-        <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-          <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+        <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+          <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelsec}
           </p>
-          <p className="text-2xl font-quicksand text-[#686868]">{price}</p>
+          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{price}</p>
         </div>
 
         {/* Journey Type */}
-        <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-          <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+        <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+          <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelthird}
           </p>
-          <p className="text-2xl font-quicksand text-[#686868]">{journeyType}</p>
+          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{journeyType}</p>
         </div>
 
         {/* Time of Year */}
-        <div className="text-center md:border-l md:border-gray-300 md:pl-8">
-          <p className="uppercase text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
+        <div className="text-center border-l border-gray-300 pl-8 min-w-[140px]">
+          <p className="uppercase text-lg md:text-xl tracking-wide font-medium text-[#9a8f70] mb-4">
             {levelfourth}
           </p>
-          <p className="text-2xl font-quicksand text-[#686868]">{timeOfYear}</p>
+          <p className="text-xl md:text-2xl font-quicksand text-[#686868]">{timeOfYear}</p>
         </div>
 
         {/* Cities & Landmarks */}
@@ -74,6 +75,7 @@ const JourneyOverview = ({
             {cities}
           </p>
         </div> */}
+        </div>
       </div>
 
       {/* Image */}
@@ -81,7 +83,7 @@ const JourneyOverview = ({
         <img
           src={image}
           alt={title}
-          className="h-[650px] w-full object-cover"
+          className=" h-full md:h-[650px] w-full object-cover"
         />
       </div>
     </section>

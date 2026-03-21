@@ -198,10 +198,10 @@ const GallerySection = ({
   return (
     <div className="flex flex-col items-center bg-white py-16 font-serif">
       {/* GALLERY Header (UNCHANGED) */}
-      <div className="font-cormorant text-center px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
-        <p className="text-[#a89f82] uppercase font-quicksand">{title}</p>
+      <div className="font-cormorant text-center max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0">
+        <p className="text-[#a89f82] text-xs md:text-base uppercase font-quicksand">{title}</p>
 
-        <h5 className="text-6xl mb-8 mt-4 text-[#636363] capitalize font-normal">
+        <h5 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-8 mt-4 text-[#636363] capitalize font-normal">
           {subtitle}
         </h5>
 
