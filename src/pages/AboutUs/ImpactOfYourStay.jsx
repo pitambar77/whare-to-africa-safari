@@ -49,19 +49,19 @@ const ImpactOfYourStay = () => {
   const nextRef = useRef(null);
 
   return (
-    <section className=" py-16  text-gray-800">
+    <section className=" py-8 sm:py-10 md:py-16  text-gray-800">
       {/* Header */}
-      <div className="text-center px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 mb-12">
+      <div className="text-center px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28 mb-6 md:mb-12">
         <div className="font-cormorant text-center  ">
-          <h2 className=" font-quicksand text-[#a89f82] uppercase">
+          <h2 className=" font-quicksand text-[#a89f82] text-sm md:text-base uppercase">
             {" "}
             Travel Responsibly
           </h2>
 
-          <h5 className="text-6xl  mb-8 mt-4 text-[#636363] capitalize font-normal">
+          <h5 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl mb-4 md:mb-8 mt-4 text-[#636363] capitalize font-normal">
             Our Sustainable Commitments
           </h5>
-          <p className="text-lg max-w-4xl mx-auto text-gray-600 font-quicksand leading-relaxed">
+          <p className=" text-sm sm:text-base md:text-lg max-w-4xl mx-auto text-gray-600 font-quicksand leading-relaxed">
             Responsible travel means understanding impact and acting carefully.
             Where to Africa focuses on practices that support communities
             protect wildlife, respect cultures, and reduce environmental
@@ -71,17 +71,17 @@ const ImpactOfYourStay = () => {
         </div>
 
         {/* Custom Nav Buttons */}
-        <div className="flex justify-center space-x-4 mt-8">
+        <div className="flex justify-center space-x-4 mt-4 md:mt-8">
           <button
             ref={prevRef}
-            className="w-10 h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
+            className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
             aria-label="Previous"
           >
             <IoArrowBack size={20} />
           </button>
           <button
             ref={nextRef}
-            className="w-10 h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
+            className=" w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#aaa086] text-white flex items-center justify-center hover:bg-[#978f7d] transition"
             aria-label="Next"
           >
             <IoArrowForward size={20} />
@@ -90,7 +90,7 @@ const ImpactOfYourStay = () => {
       </div>
 
       {/* Swiper Slider */}
-      <div className="pl-6 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-28">
+      <div className=" w-full 2xl:max-w-[1300px] 2xl:mx-auto pl-6 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-0">
         <Swiper
           modules={[Navigation]}
           spaceBetween={16}
@@ -119,7 +119,7 @@ const ImpactOfYourStay = () => {
                     className="w-full h-48 object-cover rounded-sm transition-transform duration-500 hover:scale-105"
                   />
                 </div>
-                <h3 className="text-2xl font-semibold font-cormorant text-gray-900 mb-2">
+                <h3 className=" text-xl md:text-2xl font-semibold font-cormorant text-gray-900 mb-2">
                   {project.title}
                 </h3>
                 <p className="text-gray-700 text-sm font-quicksand pr-6 ">

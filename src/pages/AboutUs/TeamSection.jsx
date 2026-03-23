@@ -30,14 +30,14 @@ const teamMembers = [
 
 const MeetOurTeam = () => {
   return (
-    <section className="py-16 bg-white px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
-      <div className="text-center mb-20">
-        <h2 className="text-6xl   text-[#636363] capitalize font-cormorant ">
+    <section className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16 bg-white">
+      <div className="text-center mb-8 sm:mb-10 md:mb-16">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl   text-[#636363] capitalize font-cormorant ">
           Meet our team
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 ">
         {teamMembers.map((member, index) => (
           <div
             key={index}

@@ -11,7 +11,13 @@ import ImpactOfYourStay from "./ImpactOfYourStay";
 const AboutUs = () => {
   return (
     <>
-      <Banner title={"About Us"} subtitle={"Driven by passion and expertise, we craft authentic African journeys, combining deep local knowledge with personalized service to create unforgettable travel experiences."} imageUrl={'/about-us-banner.webp'} />
+      <Banner
+        title={"About Us"}
+        subtitle={
+          "Driven by passion and expertise, we craft authentic African journeys, combining deep local knowledge with personalized service to create unforgettable travel experiences."
+        }
+        imageUrl={"/about-us-banner.webp"}
+      />
       <div className="bg-[#f6f1e9]">
         <Overview
           title="Our Story Begins"
@@ -21,37 +27,65 @@ const AboutUs = () => {
         <AboutSection />
       </div>
       <FounderQuoteSection />
-      <div className="py-16 px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-28">
+      {/* <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16">
         <div className="bg-white/5 rounded-sm overflow-hidden shadow-sm">
           <div className="relative">
             <img
               src="/about-us-4.webp"
               alt="Kenya Safari"
-              className="w-full h-64 md:h-[600px] object-cover"
+              className="w-full h-full sm:h-64 md:h-[600px] object-cover"
             />
             <div className="absolute inset-0 bg-black/30 flex items-end">
-              <div className="p-6 text-white w-[55%] ">
-                <blockquote className="text-3xl font-cormorant font-medium mb-4 relative">
-                  <span className="absolute  -top-6 font-cormorant text-5xl ">
+              <div className=" p-3 md:p-6 text-white w-[55%] ">
+                <blockquote className=" text-sm sm:text-xl md:text-3xl font-cormorant font-medium mb-2 md:mb-4 relative">
+                  <span className="absolute  -top-6 font-cormorant text-2xl sm:text-3xl md:text-5xl ">
                     “
                   </span>
                   Safari is about the beauty of the land, the thrill of the
                   chase, and the spirit of adventure woven into the fabric of
                   the African landscape.
-                  <span className="text-5xl font-cormorant  align-top">”</span>
+                  <span className=" text-2xl sm:text-3xl md:text-5xl font-cormorant  align-top">”</span>
                 </blockquote>
-                <p className="font-semibold font-quicksand mb-2">
+                <p className="font-semibold text-sm md:text-base font-quicksand mb-2">
                   Romi Boom
                 </p>
-                {/* <p className="text-sm text-gray-200 font-quicksand">
-                  Uganda & Kenya Trip, May 2025 – Meg
-                </p> */}
+             
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> */}
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16">
+        <div className="bg-white/5 rounded-sm overflow-hidden shadow-sm">
+          <div className="relative">
+            <img
+              src="/about-us-4.webp"
+              alt="Kenya Safari"
+              className="w-full h-64 sm:h-80 md:h-[600px] object-cover"
+            />
+
+            <div className="absolute inset-0 bg-black/30 flex items-end">
+              <div className="p-4 md:p-6 text-white w-full md:w-[55%]">
+                <blockquote className="text-base sm:text-xl md:text-3xl font-cormorant font-medium mb-3 md:mb-4 relative leading-snug">
+                  <span className="absolute -top-3 md:-top-6 left-0 text-3xl sm:text-4xl md:text-5xl font-cormorant">
+                    “
+                  </span>
+                  Safari is about the beauty of the land, the thrill of the
+                  chase, and the spirit of adventure woven into the fabric of
+                  the African landscape.
+                  <span className="text-3xl sm:text-4xl md:text-5xl font-cormorant align-top">
+                    ”
+                  </span>
+                </blockquote>
+
+                <p className="font-semibold text-sm md:text-base font-quicksand">
+                  Romi Boom
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-
       <TeamSection />
       <WhyBookWithTimbuktu />
       <ImpactOfYourStay />

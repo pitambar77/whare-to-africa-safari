@@ -3,10 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import MonthCircle from "./MonthCircle";
 
-
-
-
-
 const BestTimeToVisitSection = ({
   title = "When to go on a Cape Town Trip",
   subtitle = "Best time to visit",
@@ -39,17 +35,17 @@ const BestTimeToVisitSection = ({
   }, [staticMonths]);
 
   return (
-    <section className="px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-48 py-16 text-[#2e2c2d] font-quicksand">
+    <section className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0 py-8 sm:py-10 md:py-16 text-[#2e2c2d] font-quicksand">
       {/* Header */}
-      <div className="text-center mb-14 font-cormorant">
+      <div className="text-center mb-8 md:mb-14 font-cormorant">
         {/* <p className="text-center text-2xl md:text-3xl font-normal text-[#a89f82] uppercase mb-6">
           {subtitle}
         </p> */}
 
-        <p className="text-center font-quicksand text-[#a89f82] uppercase mb-6">
+        <p className="text-center font-quicksand text-xs md:text-base text-[#a89f82] uppercase mb-6">
           {subtitle}
         </p>
-        <h2 className="text-6xl mb-10 text-[#636363] capitalize font-normal">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl  text-[#636363] capitalize font-normal">
           {title}
         </h2>
       </div>
@@ -79,14 +75,13 @@ const BestTimeToVisitSection = ({
         ))} */}
 
         {monthData.map((month) => (
-  <MonthCircle
-    key={month.name}
-    month={month}
-    isActive={hoveredMonth?.name === month.name}
-    onHover={setHoveredMonth}
-  />
-))}
-
+          <MonthCircle
+            key={month.name}
+            month={month}
+            isActive={hoveredMonth?.name === month.name}
+            onHover={setHoveredMonth}
+          />
+        ))}
       </div>
 
       {/* Month Details */}

@@ -45,7 +45,7 @@ const ThingsToDoSection = ({
     <section className=" py-8 sm:py-10 md:py-16 relative">
       {/* --- Heading Section --- */}
       <div className=" max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-0">
-        <div className="text-center max-w-6xl mx-auto mb-14 font-cormorant">
+        <div className="text-center max-w-6xl mx-auto mb-8 md:mb-14 font-cormorant">
           {" "}
           {/* <p className="text-2xl md:text-3xl font-normal text-[#a89f82] uppercase mb-6"> {subtitle || "Things to Do"} </p> */}{" "}
           <p className=" font-quicksand text-sm md:text-base text-[#a89f82] uppercase mb-6">
@@ -68,7 +68,7 @@ const ThingsToDoSection = ({
       </div>
 
       <div className="relative w-full 2xl:max-w-[1300px] 2xl:mx-auto pl-4 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-28">
-        <Swiper
+        {/* <Swiper
           modules={[Navigation]}
           slidesPerView={2.5}
           slidesPerGroup={2}
@@ -101,6 +101,58 @@ const ThingsToDoSection = ({
             setIsEnd(swiper.isEnd);
           }}
           className="pb-10"
+        > */}
+        <Swiper
+          modules={[Navigation]}
+          spaceBetween={20}
+          navigation={{
+            nextEl: ".swiper-next",
+            prevEl: ".swiper-prev",
+          }}
+          
+          breakpoints={{
+            0: {
+              slidesPerView: 1.1,
+              slidesPerGroup: 1,
+              spaceBetween: 16,
+              
+            },
+            480: {
+              slidesPerView: 1.4,
+              slidesPerGroup: 1,
+            },
+            640: {
+              slidesPerView: 1.6,
+              slidesPerGroup: 1,
+            },
+            768: {
+              slidesPerView: 2.2,
+              slidesPerGroup: 2,
+            },
+            1024: {
+              slidesPerView: 2.5,
+              slidesPerGroup: 2,
+            },
+          }}
+          onInit={(swiper) => {
+            const total = Math.ceil(
+              items.length / swiper.params.slidesPerGroup,
+            );
+            setTotalPages(total);
+            setIsBeginning(swiper.isBeginning);
+            setIsEnd(swiper.isEnd);
+          }}
+          onSlideChange={(swiper) => {
+            const group = swiper.params.slidesPerGroup || 1;
+            const page = Math.ceil((swiper.activeIndex + 1) / group);
+            const total = Math.ceil(items.length / group);
+
+            setCurrentPage(page);
+            setTotalPages(total);
+            setIsBeginning(swiper.isBeginning);
+            setIsEnd(swiper.isEnd);
+          }}
+          className="pb-10"
         >
           {items.map((item, index) => (
             <SwiperSlide key={index}>
@@ -111,7 +163,7 @@ const ThingsToDoSection = ({
 
         {/* Side arrows */}
         <button
-          className={`swiper-prev absolute left-9 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full z-10 ${
+          className={`swiper-prev absolute left-2 md:left-6 lg:left-10 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 md:p-3 rounded-full z-10 ${
             isBeginning
               ? "opacity-40 cursor-not-allowed"
               : "hover:bg-gray-100 cursor-pointer"
@@ -122,7 +174,7 @@ const ThingsToDoSection = ({
         </button>
 
         <button
-          className={`swiper-next absolute right-1/6 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full z-10 ${
+          className={`swiper-next absolute right-0 md:right-1/6 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 md:p-3 rounded-full z-10 ${
             isEnd
               ? "opacity-40 cursor-not-allowed"
               : "hover:bg-gray-100 cursor-pointer"

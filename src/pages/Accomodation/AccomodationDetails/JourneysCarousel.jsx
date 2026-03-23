@@ -217,19 +217,19 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
   if (!journeys.length) return null;
 
   return (
-    <section className="py-16 relative bg-white">
+    <section className=" py-8 sm:py-10 md:py-16 relative bg-white">
       {/* ---------- Heading ---------- */}
-      <div className="text-center max-w-6xl mx-auto mb-14 font-cormorant">
-        <p className=" font-quicksand text-[#a89f82] text-sm md:text-base uppercase mb-6">
+      <div className="text-center max-w-6xl mx-auto mb-8 md:mb-14 font-cormorant">
+        <p className=" font-quicksand text-[#a89f82] text-sm md:text-base uppercase mb-4 md:mb-6">
           Related Journeys
         </p>
-        <h2 className="text-6xl mb-10 text-[#636363] capitalize font-normal">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-[#636363] capitalize font-normal">
           Other Journeys You May Enjoy
         </h2>
       </div>
 
       {/* ---------- Swiper ---------- */}
-      <div className="relative pl-4 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-28">
+      <div className="relative w-full 2xl:max-w-[1300px] 2xl:mx-auto pl-4 md:pl-10 lg:pl-16 xl:pl-20 2xl:pl-0">
         <Swiper
           modules={[Navigation]}
           slidesPerView={2.5}
@@ -270,7 +270,7 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
                 onClick={() =>
                   navigate(`/${destinationSlug}/${region.slug}`)
                 }
-                className="relative h-[420px] rounded-sm overflow-hidden cursor-pointer"
+                className="relative h-[300px] md:h-[420px] rounded-sm overflow-hidden cursor-pointer"
               >
                 <img
                   src={region.image}
@@ -281,7 +281,7 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 p-8 text-white">
-                  <h3 className="text-3xl font-cormorant font-light mb-2">
+                  <h3 className=" text-2xl md:text-3xl font-cormorant font-light mb-2">
                     {region.name}
                   </h3>
                   {region.subtitle && (
@@ -297,7 +297,7 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
 
         {/* ---------- Side Arrows ---------- */}
         <button
-          className={`swiper-prev absolute left-9 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full transition z-10 ${
+          className={`swiper-prev absolute left-2 md:left-9 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full transition z-10 ${
             isBeginning
               ? "opacity-40 cursor-not-allowed"
               : "hover:bg-gray-100 cursor-pointer"
@@ -308,7 +308,7 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
         </button>
 
         <button
-          className={`swiper-next absolute right-1/6 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full transition z-10 ${
+          className={`swiper-next absolute right-2 md:right-1/6 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full transition z-10 ${
             isEnd
               ? "opacity-40 cursor-not-allowed"
               : "hover:bg-gray-100 cursor-pointer"
@@ -320,7 +320,7 @@ const JourneysCarousel = ({ journeys = [], destinationSlug }) => {
       </div>
 
       {/* ---------- Bottom Pagination ---------- */}
-      <div className="flex items-center space-x-4 mt-12 text-[#a89f82] justify-center font-cormorant">
+      <div className="flex items-center space-x-4 mt-6 md:mt-12 text-[#a89f82] justify-center font-cormorant">
         <button
           className={`swiper-prev ${
             isBeginning
