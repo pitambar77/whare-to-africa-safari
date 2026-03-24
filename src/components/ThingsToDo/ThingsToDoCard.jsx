@@ -1,8 +1,10 @@
 import React from "react";
 
-const ThingsToDoCard = ({ image, title }) => {
+const ThingsToDoCard = ({ image, title,onClick }) => {
   return (
-    <div className="relative group overflow-hidden rounded-sm">
+    <div
+    onClick={onClick}
+     className="relative group overflow-hidden rounded-sm">
       <img
         src={image}
         alt={title}

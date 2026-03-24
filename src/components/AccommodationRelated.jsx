@@ -24,15 +24,15 @@ const AccommodationRelated = ({ image, nights, title, location, tag, onClick }) 
         </h3>
         <p className="text-gray-500 font-quicksand line-clamp-2">{location}</p>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end  ">
           <button
             onClick={onClick}
-            className="flex items-center text-[#a79353] font-medium mt-3 group"
+            className="flex items-center cursor-pointer text-[#a79353] font-medium mt-3 group"
           >
             Learn More
             <IoArrowForward
               size={16}
-              className="ml-1 transform group-hover:translate-x-1 transition"
+              className="ml-1 transform hover:translate-x-1 transition"
             />
           </button>
         </div>

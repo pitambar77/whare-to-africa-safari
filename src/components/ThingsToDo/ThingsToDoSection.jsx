@@ -13,6 +13,7 @@ const ThingsToDoSection = ({
   descriptions = [],
   apiUrl,
   staticData = [],
+  onCardClick,
 }) => {
   const [items, setItems] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -156,7 +157,7 @@ const ThingsToDoSection = ({
         >
           {items.map((item, index) => (
             <SwiperSlide key={index}>
-              <ThingsToDoCard image={item.image} title={item.title} />
+              <ThingsToDoCard image={item.image} title={item.title} onClick={() => onCardClick?.(item.slug)} />
             </SwiperSlide>
           ))}
         </Swiper>

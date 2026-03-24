@@ -47,7 +47,7 @@ const AccommodationGrid = ({
             ))}
           </div>
 
-          {footer}
+          {/* {footer} */}
 
           {/* <div className=" mt-16 text-center">
           <Link

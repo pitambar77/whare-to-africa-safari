@@ -3,6 +3,13 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { getDestinationBySlug } from "../../api/destinationAPI.js";
 import axiosInstance from "../../api/axiosInstance";
 
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import "swiper/css";
+import "swiper/css/navigation";
+
 import Banner from "../../components/Banner";
 import Overview from "../../components/Overview";
 import DestinationGrid from "../../components/DestinationGrid";
@@ -13,6 +20,8 @@ import AccommodationGrid from "../../components/AccommodationGrid";
 import TravelguideSection from "../../components/TravelguideSection";
 import PageSkeleton from "../../components/skeletons/PageSkeleton.jsx";
 import PageNotFound from "../PageNotFound.jsx";
+import AccommodationRelated from "../../components/AccommodationRelated";
+import AccommodationSlider from "../../components/AccommodationSlider.jsx";
 
 const BotswanaLandingPage = () => {
   const { slug } = useParams();
@@ -21,7 +30,7 @@ const BotswanaLandingPage = () => {
   const [error, setError] = useState(null);
   const [travelGuides, setTravelGuides] = useState([]);
   const [activeRegion, setActiveRegion] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(12);
+  const [visibleCount, setVisibleCount] = useState();
 
   const navigate = useNavigate();
 
@@ -231,7 +240,7 @@ const BotswanaLandingPage = () => {
 
       {/* ===== Accommodations Section ===== */}
 
-      <div ref={accommodationRef}>
+      {/* <div ref={accommodationRef}>
         {regionAccommodations.length > 0 && (
           <AccommodationGrid
             title="Overnight Accommodations"
@@ -300,7 +309,19 @@ const BotswanaLandingPage = () => {
             </div>
           </AccommodationGrid>
         )}
-      </div>
+      </div> */}
+
+<div ref={accommodationRef}>
+  <AccommodationSlider
+    regions={regionAccommodations}
+    destination={destination}
+    visibleCount={visibleCount}
+    navigate={navigate}
+  />
+</div>
+
+      {/* ===== Accommodations Section ===== */}
+
 
       {travelGuides.length > 0 && (
         <TravelguideSection

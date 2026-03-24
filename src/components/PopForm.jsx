@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
-export default function PopForm() {
+export default function PopForm({ experienceName, destination }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
-    tripType: "",
-    destinations: [],
+    tripType: experienceName || "",
+    destinations: destination ? [destination] : [],
     planningStage: "",
     adults: 1,
     children: 0,
-    budget: "",
+    // budget: "",
     travelDate: "",
     interests: "",
 
@@ -46,6 +46,16 @@ export default function PopForm() {
     window.addEventListener("click", close);
     return () => window.removeEventListener("click", close);
   }, []);
+
+  useEffect(() => {
+    if (experienceName) {
+      setForm((prev) => ({
+        ...prev,
+        destinations: destination ? [destination] : prev.destinations,
+        tripType: experienceName || prev.tripType,
+      }));
+    }
+  }, [destination, experienceName]);
 
   const countries = [
     { name: "Afghanistan", code: "AF", dial: "+93" },
@@ -308,10 +318,17 @@ export default function PopForm() {
               <div className=" grid md:grid-cols-2 gap-6 mb-8">
                 <div className=" relative">
                   <p className=" text-sm capitalize mb-2">
-                    What type of trip are you looking for?
+                    {/* What type of trip are you looking for? */}
+                    I'm Interested in...
                   </p>
 
-                  <div
+                  <input
+                    type="text"
+                    className="w-full border border-[#aba186]/40 px-4 py-3 rounded outline-none"
+                    value={form.tripType || ""}
+                    onChange={(e) => handleChange("tripType", e.target.value)}
+                  />
+                  {/* <div
                     onClick={(e) => {
                       e.stopPropagation();
                       setOpenDropdown(openDropdown === "trip" ? null : "trip");
@@ -346,7 +363,7 @@ export default function PopForm() {
                         </div>
                       ))}
                     </div>
-                  )}
+                  )} */}
                 </div>
 
                 {/* ================= 2. Destinations (Multi) ================= */}
@@ -442,7 +459,7 @@ export default function PopForm() {
                   )}
                 </div>
                 {/* ================= 5. Budget ================= */}
-                <div className=" relative">
+                {/* <div className=" relative">
                   <p className=" text-sm capitalize mb-3">
                     What budget do you expect to spend per person, per day on
                     this trip?
@@ -483,23 +500,25 @@ export default function PopForm() {
                       ))}
                     </div>
                   )}
-                </div>
-              </div>
-
-              {/* ================= 4. Travellers ================= */}
-              <div className="grid md:grid-cols-3 gap-6 mb-8">
-                {/* ================= 6. Travel Date ================= */}
+                </div> */}
                 <div className="">
                   <label className=" text-sm capitalize mb-2 block">
                     Travel Date
                   </label>
                   <input
                     type="date"
-                    className="w-full bg-transparent font-quicksand border border-[#aba186]/40 p-3 rounded outline-none placeholder:opacity-60"
+                    min={new Date().toISOString().split("T")[0]}
+                    className="w-full bg-transparent font-quicksand border border-[#aba186]/40 p-3 rounded outline-none"
                     value={form.travelDate}
                     onChange={(e) => handleChange("travelDate", e.target.value)}
                   />
                 </div>
+              </div>
+
+              {/* ================= 4. Travellers ================= */}
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                {/* ================= 6. Travel Date ================= */}
+
                 <div>
                   <label className=" text-sm capitalize mb-2 block">
                     Adults

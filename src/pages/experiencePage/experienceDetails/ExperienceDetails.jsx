@@ -21,6 +21,7 @@ const ExperienceDetails = () => {
   const [loading, setLoading] = useState(true);
 
   const [openInquiry, setOpenInquiry] = useState(false);
+  const [destinationName, setDestinationName] = useState("");
 
   useEffect(() => {
     const fetchExperience = async () => {
@@ -36,6 +37,35 @@ const ExperienceDetails = () => {
 
     fetchExperience();
   }, [slug]);
+
+  useEffect(() => {
+    const findDestination = async () => {
+      try {
+        const res = await axiosInstance.get("/api/destinations");
+
+        const destinations = res.data;
+
+        for (const dest of destinations) {
+          for (const region of dest.regions || []) {
+            const found = (region.experiences || []).find(
+              (exp) => exp.slug === slug,
+            );
+
+            if (found) {
+              setDestinationName(dest.name);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Destination lookup failed:", err);
+      }
+    };
+
+    if (experience) {
+      findDestination();
+    }
+  }, [experience, slug]);
 
   if (loading) return <ItineraryDetailsSkeleton />;
   if (!experience) return <PageNotFound />;
@@ -112,7 +142,8 @@ const ExperienceDetails = () => {
               ✕
             </button>
 
-            <PopForm />
+            <PopForm experienceName={experience.bannerTitle}
+            destination={destinationName} />
           </div>
         </div>
       )}

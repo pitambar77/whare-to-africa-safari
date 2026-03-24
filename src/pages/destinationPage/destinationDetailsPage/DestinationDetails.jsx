@@ -398,7 +398,6 @@ const DestinationDetails = () => {
 
   const [destination, setDestination] = useState(null);
 
-
   useEffect(() => {
     const fetchRegion = async () => {
       try {
@@ -431,8 +430,7 @@ const DestinationDetails = () => {
     if (destinationSlug) fetchDestination();
   }, [destinationSlug]);
 
-  if (loading)
-    return <ItineraryDetailsSkeleton/>;
+  if (loading) return <ItineraryDetailsSkeleton />;
   if (error) return <p className="text-center py-20 text-red-500">{error}</p>;
   if (!region)
     return <p className="text-center py-20 text-gray-600">No region found.</p>;
@@ -570,11 +568,13 @@ const DestinationDetails = () => {
           // subtitle={subtitle}
           descriptions={thingsToDoDescription} // ✅ NEW (dynamic)
           staticData={thingsToDoSections.map((item) => ({
+            // slug: item.slug || item.title?.toLowerCase().replace(/\s+/g, "-"),
             title: item.title,
             image:
               item.image ||
               "https://www.discoverafrica.com/wp-content/uploads/2021/12/kzn_game_2.jpg",
           }))}
+          // onCardClick={(slug) => navigate(`/experience/${slug}`)}
         />
       )}
 
