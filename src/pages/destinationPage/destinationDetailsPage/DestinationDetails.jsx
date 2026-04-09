@@ -582,6 +582,7 @@ const DestinationDetails = () => {
       {accommodations?.length > 0 && (
         <AccommodationGrid
           title="Overnight Accommodations"
+          subtitle={`Places to Stay in ${name}`}
           data={accommodations.map((acc) => ({
             id: acc.slug,
             image: acc.bannerImages?.[0],

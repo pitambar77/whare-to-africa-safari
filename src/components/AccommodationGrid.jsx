@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const AccommodationGrid = ({
   title = "Overnight Accommodations",
-  subtitle = "Places to Stay in South Africa",
+  subtitle = "Places to Stay",
   data = [],
   onCardClick,
   children,
@@ -21,7 +21,7 @@ const AccommodationGrid = ({
             <p className=" text-[#a89f82] font-quicksand text-sm sm:text-base  uppercase">{title}</p>
 
             {/* </h2> */}
-            <h5 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-8 md:mb-16 mt-4 text-[#636363] capitalize font-normal font-cormorant">
+            <h5 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-8 md:mb-16 mt-4 text-[#636363] capitalize font-normal max-w-5xl mx-auto font-cormorant">
               {subtitle}
             </h5>
           </div>
